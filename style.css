@@ -1,0 +1,112 @@
+/* <link href="https://fonts.googleapis.com/css2?family=Rubik+Distressed&family=Vend+Sans:ital,wght@0,300..700;1,300..700&display=swap" rel="stylesheet"> */
+*{
+    margin: 0px;
+    padding: 0px;
+    box-sizing: border-box;
+    font-family: "Bricolage Grotesque", sans-serif;
+    font-weight: 600;
+}
+body{
+    background-color: aqua;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.container{
+  background-image: linear-gradient(to top, #00c6fb 0%, #005bea 100%);
+    width: 100%;
+    min-height: 100vh;
+}
+.todo-app{
+    width: 100%;
+    max-width: 540px;   
+    background-color: #fff;
+    margin: 100px auto 20px;
+    padding: 40px 30px 70px;
+    border-radius: 15px;
+}
+.todo-app h2{
+    font-family: "Bricolage Grotesque", sans-serif;
+    color: #002765;
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+    /* justify-content: center; */
+}
+.todo-app h2 img{
+    height: 40px;
+    /* width: 30px; */
+    margin-left: 4px;
+}
+.search {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: rgb(233, 232, 232);
+    border-radius: 30px;
+    padding-left: 20px;
+    margin-bottom: 25px;
+}
+input{
+    flex: 1; /*takes the all the empty between and above*/
+    border: none;
+    outline: none;
+    background:transparent;/*made transparent to show that it is merged with the input box*/
+    padding: 10px;
+    font-size: 14px;
+}
+button{
+    border:none;
+    outline: none;
+    padding: 16px 40px ;
+    background-color: #ff5945;
+    color: #fff;
+    font-size: 16px;
+    border-radius: 30px;
+}
+ul li{
+    position: relative;
+    list-style: none;
+    font-size: 18px;
+    padding: 12px 8px 12px 50px;
+    user-select: none;
+    cursor: pointer;
+}
+/* 
+::before and ::after are not real DOM elements, but virtual elements created by CSS.
+They let you inject extra content or style hooks before or after an element’s actual content.
+*/
+ul li::before{
+    content: '';
+    position: absolute;
+    height: 28px;
+    width: 28px;
+    border-radius: 50%;
+    background-image: url(unchecked.png);
+    background-size: cover;
+    background-position: center;
+    top: 11px;
+    left: 8px;
+    /* left pushes the li towards right */
+}
+ul li.checked{
+    color: #55555577;
+    text-decoration: line-through;
+}
+ul li.checked::before{
+    background-image: url(check.png);
+}
+ul li span{
+    position: absolute;
+    right: 0;
+    top: 5px;
+    width: 40px;
+    height: 40px;
+    font-size: 22px;
+    color: #555;
+    line-height: 40px;
+    text-align: center;
+}
+ul li span:hover{
+    background: #ededed;
+}
